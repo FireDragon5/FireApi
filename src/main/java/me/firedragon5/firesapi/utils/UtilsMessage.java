@@ -29,7 +29,6 @@ public class UtilsMessage implements Listener {
 		placeholders.put(placeholder, value);
 	}
 
-	//	Method that will add a prefix to all the sendMessage
 	public static void setPrefix(String prefix) {
 		UtilsMessage.prefix = prefix;
 	}
@@ -37,7 +36,6 @@ public class UtilsMessage implements Listener {
 	private static String getPrefix() {
 		return prefix;
 	}
-
 
 	public static String replacePlaceholders(String message, Player player) {
 		addPlaceholder("%player%", player.displayName());
@@ -52,12 +50,10 @@ public class UtilsMessage implements Listener {
 	 * @param s String to translate
 	 * @return String translated
 	 */
-	@Contract("_ -> new")
-	@SuppressWarnings("deprecation")
-	public static @NotNull String onChat(String s) {
+	@Deprecated
+    public static @NotNull String onChat(String s) {
 		return ChatColor.translateAlternateColorCodes('&', s);
 	}
-
 
 	/**
 	 * Translate a list of strings
@@ -72,7 +68,6 @@ public class UtilsMessage implements Listener {
 		return list;
 	}
 
-
 /*
 	Normal player messages
  */
@@ -86,6 +81,9 @@ public class UtilsMessage implements Listener {
 		player.sendMessage(onChat(message));
 	}
 
+	public static void sendMessage(Player player, Component message) {
+		player.sendMessage(message);
+	}
 
 	/**
 	 * Send a message with prefix
@@ -166,7 +164,6 @@ public class UtilsMessage implements Listener {
 		sendMessage(sender, message, false);
 	}
 
-
 	/**
 	 *
 	 * @param message Message to broadcast
@@ -177,8 +174,6 @@ public class UtilsMessage implements Listener {
 		}
 	}
 
-
-
 	/**
 	 * This will send the player a message with the prefix &8[&a✔&8]
 	 * @param player Player to send the message
@@ -187,7 +182,6 @@ public class UtilsMessage implements Listener {
 	public static void correctMessage(Player player, String message) {
 		player.sendMessage(onChat("&8[&a✔&8] &7" + message));
 	}
-
 
 	/**
 	 * This will send the player a message with the prefix &8[&c✖&8]
@@ -260,7 +254,6 @@ public class UtilsMessage implements Listener {
 		player.sendMessage(onChat("&8[&e!&8] &7" + message));
 	}
 
-
 	/**
 	 * This will send the player a message with the prefix
 	 * <br>&8[&c✖&8] &7You don't have the permission &c" + permission + " &7to do that!
@@ -297,7 +290,6 @@ public class UtilsMessage implements Listener {
 
 		UtilsMessage.sendMessage(player, message);
 	}
-
 
 	/**
 	 * Title message to send to the player
@@ -355,8 +347,8 @@ public class UtilsMessage implements Listener {
 	 */
 	public static void clickableMessage(Player player, String message, String command){
 
-		player.sendMessage(String.valueOf(Component.text(onChat(message))
-				.clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, command)))
+		UtilsMessage.sendMessage(player, Component.text(onChat(message))
+				.clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, command))
 		);
 	}
 
@@ -368,8 +360,9 @@ public class UtilsMessage implements Listener {
 	 * @param hoverText Hover text to send
 	 */
 	public static void hoverText(Player player, String message, String hoverText) {
-		player.sendMessage(String.valueOf(Component.text(onChat(message))
-				.hoverEvent(HoverEvent.showText(Component.text(onChat(hoverText))))));
+		UtilsMessage.sendMessage(player, Component.text(onChat(message))
+				.hoverEvent(HoverEvent.showText(Component.text(onChat(hoverText))))
+		);
 	}
 
 	/**
@@ -382,14 +375,13 @@ public class UtilsMessage implements Listener {
 		for (Map.Entry<String, String> entry : replacements.entrySet()) {
 			message = message.replace(entry.getKey(), entry.getValue());
 		}
-		player.sendMessage(onChat(message));
+		UtilsMessage.sendMessage(player, Component.text(onChat(message)));
 	}
 
 	//	Send a message to the console
 	public static void sendMessageConsole(String message) {
-		Bukkit.getConsoleSender().sendMessage(onChat(message));
+		UtilsMessage.sendMessage((Player) Bukkit.getConsoleSender(), Component.text(onChat(message)));
 	}
-
 
 	/**
 	 * Send Message to only certain players
@@ -400,7 +392,7 @@ public class UtilsMessage implements Listener {
 	public static void sendMessageToPermission(String message, String permission) {
 		for (Player player : Bukkit.getOnlinePlayers()) {
 			if (player.hasPermission(permission)) {
-				player.sendMessage(onChat(message));
+				UtilsMessage.sendMessage(player, Component.text(onChat(message)));
 			}
 		}
 	}

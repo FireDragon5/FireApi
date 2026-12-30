@@ -1,6 +1,7 @@
 package me.firedragon5.firesapi.fileManager;
 
 import org.bukkit.Location;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
@@ -143,6 +144,10 @@ public abstract class FireConfig {
 
     protected long getLong(@NotNull String path, long defaultValue) {
         return config.getLong(path, defaultValue);
+    }
+
+    protected ConfigurationSection getConfigurationSection(@NotNull String path) {
+        return config.getConfigurationSection(path);
     }
 
     // ========================================

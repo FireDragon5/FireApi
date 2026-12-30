@@ -55,7 +55,7 @@ public abstract class FireCommand extends BukkitCommand {
 
         if (aliases != null && aliases.length > 0) {
             this.allAliases.addAll(Arrays.asList(aliases));
-            setAliases(Arrays.asList(aliases));
+            setAliases(List.of(aliases));
         }
 
         this.permission = permission;
