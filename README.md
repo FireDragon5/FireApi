@@ -2,6 +2,8 @@ Custom API I am making to streamline my Spigot development workflow.
 
 [![](https://jitpack.io/v/FireDragon5/FireApi.svg)](https://jitpack.io/#FireDragon5/FireApi)
 
+Requires Java 25 or newer to build and run.
+
 ## Importing
 ```xml
 <repository>
