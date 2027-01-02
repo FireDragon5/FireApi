@@ -9,11 +9,10 @@ import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.time.Duration;
 import java.util.*;
 
@@ -260,7 +259,7 @@ public class UtilsMessage implements Listener {
 	 * @param player Player to send the message
 	 * @param permission Permission that the player doesn't have
 	 */
-	public static void noPermissionMessage(@Nonnull Player player, String permission, boolean showPermissionInMessage) {
+	public static void noPermissionMessage(@NonNull Player player, String permission, boolean showPermissionInMessage) {
 
 		if (showPermissionInMessage) {
 			UtilsMessage.errorMessage(player, "&7You don't have the permission &c" + permission + " &7to do that!");
@@ -269,7 +268,7 @@ public class UtilsMessage implements Listener {
 		}
 	}
 
-	public static void noPermissionMessage(@Nonnull Player player, String permission) {
+	public static void noPermissionMessage(@NonNull Player player, String permission) {
 		UtilsMessage.errorMessage(player, "&7You don't have the permission &c" + permission + " &7to do that!");
 	}
 
@@ -281,7 +280,7 @@ public class UtilsMessage implements Listener {
 	 *                   <br>Use %permission% in the message to include the permission
 	 * @param message    - Custom message
 	 */
-	public static void noPermissionMessage(@Nonnull Player player, @Nullable String permission, String message) {
+	public static void noPermissionMessage(@NonNull Player player, @Nullable String permission, String message) {
 
 //		Include the permission in the message
 		if (permission != null) {
@@ -348,7 +347,7 @@ public class UtilsMessage implements Listener {
 	public static void clickableMessage(Player player, String message, String command){
 
 		UtilsMessage.sendMessage(player, Component.text(onChat(message))
-				.clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, command))
+				.clickEvent(ClickEvent.runCommand(command))
 		);
 	}
 
